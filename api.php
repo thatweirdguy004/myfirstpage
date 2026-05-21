@@ -45,7 +45,7 @@ case 'POST':
 $username = $data['username'];
              $email = $data['email'];
              $password = $data['password'];
-             $rolez = isset($data['bulldog']) && $data['bulldog'] == '1' ? 1 : 0;
+             $bulldog = isset($data['bulldog']) && $data['bulldog'] == '1' ? 1 : 0;
              if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                  echo json_encode(['error' => 'Invalid email format']);
                  break;
@@ -77,7 +77,7 @@ case 'PUT':
               $name = trim($data['username'] ?? $user['username']);
               $email = trim($data['email'] ?? $user['email']);
               $phone = $data['phone'] ?? $user['phone'];
-              $rolez = isset($data['bulldog']) && $data['bulldog'] == '1' ? 1 : 0;
+              $bulldog = isset($data['bulldog']) && $data['bulldog'] == '1' ? 1 : 0;
 
               if (empty($name) || empty($email) || empty($phone)) {
                   echo json_encode(['error' => 'All fields are required']);
@@ -94,7 +94,7 @@ case 'PUT':
                   break;
               }
 
-              $stmt = $conn->prepare("UPDATE users SET username = ?, email = ?, phone = ?, bulldog = ? WHERE id = ?");
+              $stmt = $conn->prepare("UPDATE users SET username = ?, email = ?, phone = ?, rolez = ? WHERE id = ?");
               $stmt->execute([$name, $email, $phone, $bulldog, $id]);
               echo json_encode(['message' => 'User updated successfully']);
               break;
